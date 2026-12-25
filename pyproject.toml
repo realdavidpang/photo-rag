@@ -1,0 +1,62 @@
+[project]
+name = "photo-rag"
+version = "0.1.0"
+description = "Semantic photo search: find images by describing them (RAG pipeline with CLIP-style embeddings)"
+readme = "README.md"
+requires-python = ">=3.12"
+
+# LIGHT dependencies: everything you need for M1 (indexer scaffolding, tests).
+# No torch yet -- install heavy deps only when you reach the milestone that needs them.
+dependencies = [
+    "numpy>=1.26",        # math behind embeddings + the brute-force similarity index
+    "pyyaml>=6.0",        # config + golden-set files
+    "pillow>=10.0",       # image loading/validation in the scanner
+    "filelock>=3.13",     # safe concurrent access to the manifest
+]
+
+[project.optional-dependencies]
+# Heavy ML deps -- installed for M1b (real embedding runs): uv sync --extra ml
+ml = [
+    "torch>=2.4",
+    "open_clip_torch>=2.26",   # hosts SigLIP2 (google/siglip2-base-patch16-256)
+    "tqdm>=4.66",
+]
+# Storage layer (LanceDB) -- M1c
+store = [
+    "lancedb>=0.15",
+    "pyarrow>=16.0",
+]
+# Web API + UI -- M2
+web = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "jinja2>=3.1",
+    "python-multipart>=0.0.9",
+]
+# Everything, for when you're ready
+all = ["photo-rag[ml,store,web]"]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-cov>=5.0",
+    "ruff>=0.6",        # linter + formatter (best-practice: enforce style automatically)
+    "matplotlib>=3.9",  # generates docs/architecture.pdf
+]
+
+[build-system]
+requires = ["uv_build>=0.11.11,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+# Tell ruff where our first-party package lives so it sorts `photo_rag`
+# imports into the correct (first-party) section.
+src = ["src"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]   # pycodestyle, pyflakes, isort, pyupgrade, bugbear
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

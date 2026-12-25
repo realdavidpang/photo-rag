@@ -1,0 +1,14 @@
+# M4 placeholder. Final shape (hints):
+#   photo-rag-api: built from Dockerfile, ports 8000, mounts data/lancedb
+#   no GPU service: embedding/indexing runs on the host (WSL2 + your 5080);
+#   the API only READS the index, so CPU is fine -- that's a deliberate
+#   design decision, note it in the README when you get there.
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data/lancedb:/app/data/lancedb:ro
+    # command: uvicorn photo_rag.search.app:app --host 0.0.0.0 --port 8000  # M2

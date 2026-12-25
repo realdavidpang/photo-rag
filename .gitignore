@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+
+# Project data (photos, indexes, manifests) -- big files never go in git
+data/photos/
+data/index/
+data/lancedb/
+data/manifest.json
+*.lance/
+*.db
+
+# Model weights cache (SigLIP2 is ~400MB -- downloaded, not committed)
+.cache/models/
+
+# Secrets / local env
+.env
+
+# Tooling
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/

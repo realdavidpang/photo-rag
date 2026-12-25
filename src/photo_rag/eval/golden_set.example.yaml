@@ -1,0 +1,34 @@
+# Golden set template -- M3 (eval harness) uses this file.
+#
+# WHAT IS A GOLDEN SET?
+#   A small set of queries with the CORRECT answers written down in advance,
+#   so you can measure search quality objectively instead of eyeballing it.
+#   "Amusement park" should return photos 1, 7, 42 -- if it does, that's a
+#   measurable win; if it doesn't, that's a bug you can fix and re-measure.
+#
+# YOUR TASK (M3, but you can START collecting now):
+#   1. Copy this file to golden_set.yaml (the non-example one).
+#   2. Write 50-100 queries that reflect how YOU actually search:
+#      categories ("amusement park"), scenes ("beach sunset"), people
+#      ("selfie", "group photo at birthday"), events, places.
+#   3. For each, list the photo ids (or filenames) that SHOULD come up.
+#      Be strict with yourself -- garbage labels give garbage metrics.
+#
+# The eval harness will report Recall@5 / Recall@10 / MRR across all queries.
+# Those three numbers, measured before and after any model change (e.g. the
+# M5 LoRA experiment), are the 'actual metrics' that make this repo
+# resume-worthy.
+
+queries:
+  - query: "amusement park"
+    relevant:
+      - "photos/2023/vacation/ferris-wheel.jpg"
+      - "photos/2022/summer/rollercoaster.jpg"
+
+  - query: "selfie"
+    relevant:
+      - "photos/2024/selfies/mirror.jpg"
+
+  - query: "mountain landscape"
+    relevant:
+      - "photos/2023/hiking/ridge-line.jpg"
